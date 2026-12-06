@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (QWidget,
     QPushButton, QLabel, QProgressBar, 
     )
 
-from calvincTools.utils import (cExcelFile, str2,)
+from calvincTools.utils import (cExcelFile, SprdsheetFldDescriptor, str2,)
 
 from database import (get_app_sessionmaker, Repository, )
 from models import picklist
@@ -58,8 +58,8 @@ class test_spr_import(QWidget):
             )
         self.conclusion.setText("Import completed successfully." if r else "Import failed.")
     
-    def sprsht_flds(self) -> dict[str, cExcelFile.SprdsheetFldDescriptor]:
-        SSFD = cExcelFile.SprdsheetFldDescriptor
+    def sprsht_flds(self) -> dict[str, SprdsheetFldDescriptor]:
+        SSFD = SprdsheetFldDescriptor
         return {
             "Status": SSFD("status"),
             "Priority": SSFD("finishDate", AllowedTypes=(date, type(None))),
